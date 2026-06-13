@@ -1,0 +1,24 @@
+{
+  "name": "atmosphere-glass-weather",
+  "version": "1.0.0",
+  "description": "A hyper-modern, cinematic weather dashboard built with glassmorphism aesthetics",
+  "main": "app.js",
+  "scripts": {
+    "dev": "npx serve .",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kavyapingale022-source/Weather-Website.git"
+  },
+  "keywords": [
+    "weather",
+    "dashboard",
+    "glassmorphism"
+  ],
+  "author": "kavyapingale022-source",
+  "license": "MIT",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
