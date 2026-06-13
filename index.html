@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atmosphere Glass - Modern Weather Dashboard</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="A cinematic, hyper-modern weather dashboard featuring real-time data, hourly timeline graphs, and location search under a glassmorphic aesthetic.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-clear">
+
+  <!-- Dynamic Weather Atmosphere Particles Background -->
+  <div id="atmosphere" class="atmosphere-canvas">
+    <!-- Dynamic particle elements will be generated here by JavaScript -->
+    <div id="lightning" class="lightning-flash"></div>
+  </div>
+
+  <!-- Header Section -->
+  <header class="app-header">
+    <h1 class="brand-title" id="logo">
+      <i data-lucide="cloud-sun"></i>
+      Atmosphere <span>Glass</span>
+    </h1>
+    
+    <div class="search-action-wrapper" style="display: flex; gap: 12px; flex: 1; max-width: 500px; justify-content: flex-end;">
+      <!-- Search Input Container -->
+      <div class="search-container">
+        <div class="search-box">
+          <input type="text" id="search-input" class="search-input" placeholder="Search for location..." autocomplete="off">
+          <button id="search-btn" class="search-action-btn" aria-label="Search button">
+            <i data-lucide="search" class="search-icon"></i>
+          </button>
+        </div>
+        <!-- Search suggestions dropdown -->
+        <ul id="search-suggestions" class="search-results"></ul>
+      </div>
+
+      <!-- Current Location Locator Button -->
+      <button id="locate-btn" class="location-btn" title="Use current location" aria-label="Locate me">
+        <i data-lucide="map-pin"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Weather Dashboard Grid -->
+  <main class="dashboard-grid">
+    
+    <!-- Main Left Content Area (8 Columns on Desktop) -->
+    <section class="main-content">
+      
+      <!-- Primary Weather Card (Hero temperature, condition, icon) -->
+      <article class="glass-panel hero-weather-card" id="current-weather-panel">
+        
+        <!-- Loading / Error Overlay for main content -->
+        <div id="weather-overlay" class="overlay-message active">
+          <div class="spinner"></div>
+          <p class="body-lg" id="overlay-text">Detecting your location...</p>
+        </div>
+
+        <div class="hero-weather-info">
+          <div class="location-badge">
+            <i data-lucide="navigation"></i>
+            <span class="headline-lg" id="location-name">--</span>
+          </div>
+          <div class="weather-date-time" id="current-date-time">--</div>
+          <div class="weather-condition-desc" id="weather-desc">--</div>
+          
+          <div class="hero-weather-temp">
+            <span class="display-hero hero-temp-value" id="current-temp">--</span>
+            <span class="hero-temp-unit">°C</span>
+          </div>
+        </div>
+
+        <div class="hero-weather-icon-wrapper">
+          <div id="main-weather-icon-container">
+            <i data-lucide="cloud-sun" class="floating-weather-icon" id="main-weather-icon"></i>
+          </div>
+        </div>
+      </article>
+
+      <!-- Key Weather Metrics Grid (Chips) -->
+      <section class="metrics-grid">
+        <!-- Feels Like Apparent Temp -->
+        <div class="glass-panel metric-card">
+          <div class="metric-header">
+            <i data-lucide="thermometer"></i>
+            <span class="label-sm">Feels Like</span>
+          </div>
+          <div class="metric-value" id="metric-feels-like">--°C</div>
+          <div class="metric-desc">Wind chill & humidity factor</div>
+        </div>
+
+        <!-- Humidity -->
+        <div class="glass-panel metric-card">
+          <div class="metric-header">
+            <i data-lucide="droplets"></i>
+            <span class="label-sm">Humidity</span>
+          </div>
+          <div class="metric-value" id="metric-humidity">--%</div>
+          <div class="metric-desc">Water vapor in the air</div>
+        </div>
+
+        <!-- Precipitation Probability -->
+        <div class="glass-panel metric-card">
+          <div class="metric-header">
+            <i data-lucide="cloud-rain"></i>
+            <span class="label-sm">Rain Chance</span>
+          </div>
+          <div class="metric-value" id="metric-rain-chance">--%</div>
+          <div class="metric-desc">Precipitation probability</div>
+        </div>
+
+        <!-- Wind Speed & Direction -->
+        <div class="glass-panel metric-card">
+          <div class="metric-header">
+            <i data-lucide="wind"></i>
+            <span class="label-sm">Wind</span>
+          </div>
+          <div class="metric-value" id="metric-wind">-- km/h</div>
+          <div class="metric-desc" id="metric-wind-dir">Direction: --</div>
+        </div>
+
+        <!-- UV Index -->
+        <div class="glass-panel metric-card">
+          <div class="metric-header">
+            <i data-lucide="sun"></i>
+            <span class="label-sm">UV Index</span>
+          </div>
+          <div class="metric-value" id="metric-uv">--</div>
+          <div class="metric-desc" id="metric-uv-level">Level: --</div>
+        </div>
+
+        <!-- Pressure -->
+        <div class="glass-panel metric-card">
+          <div class="metric-header">
+            <i data-lucide="compass"></i>
+            <span class="label-sm">Pressure</span>
+          </div>
+          <div class="metric-value" id="metric-pressure">-- hPa</div>
+          <div class="metric-desc">Atmospheric pressure</div>
+        </div>
+
+        <!-- Cloud Cover -->
+        <div class="glass-panel metric-card">
+          <div class="metric-header">
+            <i data-lucide="cloud"></i>
+            <span class="label-sm">Cloud Cover</span>
+          </div>
+          <div class="metric-value" id="metric-clouds">--%</div>
+          <div class="metric-desc">Sky opacity details</div>
+        </div>
+
+        <!-- Sunrise & Sunset -->
+        <div class="glass-panel metric-card">
+          <div class="metric-header">
+            <i data-lucide="sunset"></i>
+            <span class="label-sm">Sun Cycle</span>
+          </div>
+          <div class="metric-value" id="metric-sun-cycle" style="font-size: 16px; margin-top: 10px; line-height: 22px;">
+            Rise: --<br>Set: --
+          </div>
+          <div class="metric-desc">Local timezone times</div>
+        </div>
+      </section>
+
+      <!-- 24-Hour Temperature Timeline Card -->
+      <article class="glass-panel timeline-card">
+        <div class="timeline-header">
+          <h2 class="title-md">Hourly Temperature Timeline</h2>
+          <span class="label-sm" id="timeline-info">Next 24 hours</span>
+        </div>
+        <div class="timeline-graph-wrapper" id="graph-wrapper">
+          <svg class="timeline-svg" id="timeline-svg" viewBox="0 0 800 200" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="timeline-gradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--accent-color)" stop-opacity="0.3"></stop>
+                <stop offset="100%" stop-color="var(--accent-color)" stop-opacity="0"></stop>
+              </linearGradient>
+            </defs>
+            <!-- Grid Lines and Graph path/dots will be drawn by Javascript -->
+          </svg>
+          <!-- Tooltip element -->
+          <div class="timeline-tooltip" id="graph-tooltip">
+            <div class="timeline-tooltip-time" id="tooltip-time">12:00 PM</div>
+            <div id="tooltip-temp">24°C</div>
+            <div id="tooltip-condition" style="font-size: 10px; color: rgba(255,255,255,0.6);">Clear Sky</div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Sidebar Forecast Area (4 Columns on Desktop) -->
+    <aside class="sidebar-forecast">
+      <section class="glass-panel forecast-card">
+        <h2 class="title-md">7-Day Forecast</h2>
+        
+        <div class="forecast-list" id="forecast-list-container">
+          <!-- Next 7 days will be populated dynamically -->
+          <div class="forecast-item" style="justify-content: center; height: 100%; align-items: center; border: none;">
+            <p class="body-lg" style="opacity: 0.5;">Loading forecast data...</p>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+  </main>
+
+  <footer style="text-align: center; padding: 24px; font-size: 12px; color: rgba(255, 255, 255, 0.3); z-index: 10;">
+    Atmosphere Glass Weather &bull; Designed for visual excellence &bull; Powered by Open-Meteo
+  </footer>
+
+  <!-- Lucide Script for beautiful vector icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Main Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
