@@ -828,157 +828,387 @@ body {
   50% { transform: scale(1.15); opacity: 1; }
 }
 
-/* Tablet Layout (8-column grid) */
+/* =====================================================
+   RESPONSIVE BREAKPOINTS — COMPREHENSIVE MOBILE SUPPORT
+   ===================================================== */
+
+/* Tablet Layout (8-column grid) — max-width: 1024px */
 @media (max-width: 1024px) {
   :root {
     --margin-page: 24px;
+    --gutter-grid: 16px;
   }
-  
+
   .dashboard-grid {
     grid-template-columns: repeat(8, 1fr);
   }
-  
+
   .main-content {
     grid-column: span 8;
   }
-  
+
   .sidebar-forecast {
     grid-column: span 8;
   }
-  
+
+  .metrics-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Horizontal scrollable forecast bar on tablet */
   .forecast-list {
     flex-direction: row;
     overflow-x: auto;
-    gap: 12px;
+    gap: 8px;
     padding-bottom: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.1) transparent;
   }
-  
+
+  .forecast-list::-webkit-scrollbar {
+    height: 4px;
+  }
+  .forecast-list::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .forecast-list::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.15);
+    border-radius: 4px;
+  }
+
   .forecast-item {
     flex-direction: column;
     align-items: center;
     border-bottom: none;
     border-right: 1px solid rgba(255, 255, 255, 0.05);
     padding: 16px 12px;
-    min-width: 110px;
+    min-width: 100px;
     flex: none;
   }
-  
+
   .forecast-item:last-child {
     border-right: none;
   }
-  
+
   .forecast-item.active::before {
     left: 15%;
     top: auto;
     bottom: 0;
     width: 70%;
-    height: 4px;
+    height: 3px;
     border-radius: var(--rounded-sm) var(--rounded-sm) 0 0;
   }
-  
+
   .forecast-temp {
     justify-content: center;
     margin-top: 8px;
   }
-  
+
   .forecast-desc-wrapper {
     flex-direction: column;
-    gap: 6px;
+    align-items: center;
+    gap: 4px;
     margin-top: 8px;
+  }
+
+  .forecast-condition {
+    text-align: center;
+    font-size: 11px;
   }
 }
 
-/* Mobile Layout (stacked layout) */
+/* Mobile Layout — max-width: 768px */
 @media (max-width: 768px) {
   :root {
     --margin-page: 16px;
     --padding-card: 18px;
+    --gutter-grid: 12px;
   }
-  
+
+  /* Header stacks vertically on mobile */
   .app-header {
     flex-direction: column;
     align-items: stretch;
-    padding: 20px var(--margin-page) 10px var(--margin-page);
-    gap: 12px;
+    padding: 16px var(--margin-page) 8px var(--margin-page);
+    gap: 10px;
   }
-  
+
   .brand-title {
     justify-content: center;
+    font-size: 20px;
   }
-  
+
+  /* Search + locate button row */
   .search-action-wrapper {
     display: flex;
     gap: 8px;
+    width: 100%;
+    max-width: none;
   }
-  
+
   .search-container {
     max-width: none;
     flex: 1;
   }
-  
+
+  /* Ensure locate button is tall enough to be a good touch target */
+  .location-btn {
+    min-width: 48px;
+    min-height: 48px;
+    padding: 12px;
+  }
+
+  /* Dashboard single column */
   .dashboard-grid {
     grid-template-columns: 1fr;
-    padding: 10px var(--margin-page) var(--margin-page) var(--margin-page);
+    padding: 8px var(--margin-page) var(--margin-page) var(--margin-page);
+    gap: var(--gutter-grid);
   }
-  
+
   .main-content {
     grid-column: span 1;
   }
-  
+
   .sidebar-forecast {
     grid-column: span 1;
   }
-  
-  /* Hero Weather Card Adjustment */
+
+  /* ---- Hero Weather Card ---- */
   .hero-weather-card {
     flex-direction: column;
     align-items: center;
     text-align: center;
     min-height: auto;
-    padding-top: 32px;
-    padding-bottom: 32px;
+    padding-top: 28px;
+    padding-bottom: 24px;
+    gap: 8px;
+    overflow: visible;
   }
-  
+
   .hero-weather-info {
     align-items: center;
+    width: 100%;
   }
-  
+
+  .location-badge {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
   .hero-weather-icon-wrapper {
-    width: 140px;
-    height: 140px;
-    margin-top: 20px;
-    margin-bottom: -10px;
+    width: 130px;
+    height: 130px;
+    margin-top: 12px;
   }
-  
+
   .floating-weather-icon {
-    width: 120px;
-    height: 120px;
+    width: 110px;
+    height: 110px;
   }
-  
-  /* Typography Adjustments */
+
+  /* ---- Typography ---- */
   .display-hero {
-    font-size: 72px;
-    line-height: 76px;
+    font-size: 64px;
+    line-height: 68px;
+    letter-spacing: -0.03em;
   }
-  
+
   .headline-lg {
-    font-size: 32px;
-    line-weight: 600;
-    line-height: 40px;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 34px;
+    letter-spacing: -0.01em;
   }
-  
-  /* Metrics Grid */
+
+  .title-md {
+    font-size: 17px;
+  }
+
+  .hero-temp-unit {
+    font-size: 26px;
+  }
+
+  /* ---- Metrics Grid: 2-column on mobile ---- */
   .metrics-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    gap: 10px;
   }
-  
+
   .metric-card {
+    padding: 14px;
+    gap: 8px;
+  }
+
+  .metric-value {
+    font-size: 20px;
+  }
+
+  /* ---- Timeline Graph: horizontal scroll on tiny screens ---- */
+  .timeline-graph-wrapper {
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .timeline-svg {
+    min-width: 600px;
+  }
+
+  /* ---- Forecast List: horizontal scroll ---- */
+  .forecast-list {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 6px;
+    margin-top: 12px;
+    scrollbar-width: none;
+  }
+
+  .forecast-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .forecast-item {
+    flex-direction: column;
+    align-items: center;
+    min-width: 90px;
+    flex: none;
+    border-bottom: none;
+    border-right: 1px solid rgba(255,255,255,0.05);
+    padding: 14px 10px;
+  }
+
+  .forecast-item:last-child {
+    border-right: none;
+  }
+
+  .forecast-item.active::before {
+    left: 10%;
+    top: auto;
+    bottom: 0;
+    width: 80%;
+    height: 3px;
+    border-radius: 2px 2px 0 0;
+  }
+
+  .forecast-desc-wrapper {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  .forecast-temp {
+    justify-content: center;
+    margin-top: 6px;
+    gap: 8px;
+  }
+
+  .forecast-condition {
+    font-size: 11px;
+    text-align: center;
+  }
+
+  /* Footer */
+  footer {
+    font-size: 11px;
     padding: 16px;
   }
-  
-  /* Forecast Scrolling Bar */
-  .forecast-list {
-    margin-top: 10px;
+}
+
+/* Small Mobile — max-width: 480px */
+@media (max-width: 480px) {
+  :root {
+    --margin-page: 12px;
+    --padding-card: 14px;
+    --gutter-grid: 10px;
+  }
+
+  .display-hero {
+    font-size: 56px;
+    line-height: 60px;
+  }
+
+  .headline-lg {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .hero-weather-card {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .floating-weather-icon {
+    width: 90px;
+    height: 90px;
+  }
+
+  .hero-weather-icon-wrapper {
+    width: 100px;
+    height: 100px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .metric-value {
+    font-size: 18px;
+  }
+
+  .metric-header .label-sm {
+    font-size: 10px;
+  }
+
+  .brand-title {
+    font-size: 18px;
+  }
+
+  .search-input {
+    font-size: 15px;
+    padding: 10px 8px 10px 0;
+  }
+
+  .forecast-item {
+    min-width: 78px;
+    padding: 10px 8px;
+  }
+
+  .forecast-day {
+    font-size: 13px;
+  }
+
+  .forecast-temp {
+    font-size: 12px;
+    gap: 6px;
+  }
+}
+
+/* Extra Small — max-width: 360px */
+@media (max-width: 360px) {
+  .display-hero {
+    font-size: 48px;
+    line-height: 52px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-weather-icon-wrapper {
+    width: 80px;
+    height: 80px;
+  }
+
+  .floating-weather-icon {
+    width: 72px;
+    height: 72px;
+  }
+
+  .brand-title {
+    font-size: 16px;
+    gap: 6px;
   }
 }
